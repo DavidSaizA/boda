@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>David &amp; Nana · 2027.11.07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@400;600&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf7f1; --card:#ffffff; --ink:#3d3a36; --muted:#7a736b;
+    --accent:#e07a5f; --accent2:#81b29a; --sun:#f2cc8f; --line:#eadfd2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Quicksand","Zen Maru Gothic",system-ui,sans-serif;line-height:1.7}
+  html[lang="ja"] body{font-family:"Zen Maru Gothic","Quicksand",system-ui,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .lang{position:fixed;top:12px;right:12px;z-index:10;display:flex;gap:4px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+  .lang button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:14px;color:var(--muted)}
+  .lang button.on{background:var(--accent);color:#fff}
+
+  header.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;padding:80px 20px 40px;position:relative;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:0}
+  .b1{width:260px;height:260px;background:var(--sun);top:-60px;left:-80px}
+  .b2{width:200px;height:200px;background:var(--accent2);bottom:40px;right:-60px}
+  .b3{width:120px;height:120px;background:var(--accent);bottom:-30px;left:20%}
+  .hero > :not(.blob){position:relative;z-index:1}
+  .kicker{letter-spacing:.25em;font-size:13px;color:var(--muted);text-transform:uppercase}
+  .names{font-family:"Caveat",cursive;font-size:clamp(52px,13vw,96px);line-height:1.05;margin:12px 0;color:var(--accent)}
+  .names .amp{color:var(--accent2)}
+  .date{font-size:22px;font-weight:600;letter-spacing:.1em}
+  .photo{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:24px auto;
+    background:repeating-linear-gradient(45deg,#f3e9dc,#f3e9dc 12px,#efe2d1 12px,#efe2d1 24px);
+    border:6px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.08);display:grid;place-items:center;
+    color:var(--muted);font-size:13px;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .cta{display:inline-block;margin-top:16px;background:var(--accent);color:#fff;text-decoration:none;
+    padding:12px 28px;border-radius:999px;font-weight:600;box-shadow:0 4px 0 #c4644b}
+  .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #c4644b}
+
+  section{padding:56px 0}
+  h2{font-family:"Caveat",cursive;font-size:44px;color:var(--accent);margin:0 0 4px;text-align:center;font-weight:600}
+  .sub{text-align:center;color:var(--muted);margin:0 0 28px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+    box-shadow:0 6px 18px rgba(0,0,0,.04)}
+  .msg{text-align:center;white-space:pre-line}
+
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+  .count div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 4px}
+  .count b{display:block;font-size:30px;color:var(--accent)}
+  .count span{font-size:12px;color:var(--muted)}
+
+  .couple{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .person{text-align:center}
+  .person .photo{width:120px;margin:0 auto 10px;border-width:4px}
+  .person h3{margin:0;font-size:20px}
+  .person p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+  .timeline{list-style:none;padding:0;margin:0}
+  .timeline li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .timeline li:last-child{border:0}
+  .timeline time{font-weight:600;color:var(--accent2);min-width:64px;font-size:18px}
+  .venue h3{margin:0 0 4px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .gallery img:nth-child(odd){transform:rotate(-1.5deg)} .gallery img:nth-child(even){transform:rotate(1.5deg)}
+  .map{width:100%;height:260px;border:0;border-radius:14px;margin-top:16px;background:#eee}
+  .ph{background:#fff3cd;border-radius:4px;padding:0 4px}
+
+  form{display:grid;gap:16px}
+  label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);
+    border-radius:12px;background:#fffdfa;color:var(--ink)}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice > div{position:relative}
+  .choice input{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px}
+  .choice label{margin:0;text-align:center;border:2px solid var(--line);border-radius:14px;
+    padding:14px;cursor:pointer;font-weight:600;background:#fff}
+  .choice input:checked + label{border-color:var(--accent);background:#fdeee9;color:var(--accent)}
+  .choice input:focus-visible + label{outline:2px solid var(--accent2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hide{display:none}
+  button.send{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:17px;
+    padding:14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 #c4644b}
+  button.send[disabled]{opacity:.6;cursor:wait}
+  .note{font-size:13px;color:var(--muted);text-align:center;margin:0}
+  .result{text-align:center;padding:20px;border-radius:14px;background:#eef6f1;color:#2f5d47;display:none}
+  .result.err{background:#fdecea;color:#8a2c1f}
+  footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:14px}
+  footer .names{font-size:40px}
+  @media (max-width:480px){.couple,.row2{grid-template-columns:1fr}.card{padding:20px}}
+  .reveal{opacity:0;transform:translateY(16px);transition:all .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Idioma / 言語">
+  <button data-set="es">ES</button>
+  <button data-set="ja">日本語</button>
+</div>
+
+<header class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="kicker" data-i="kicker"></div>
+  <div class="names">David <span class="amp">&amp;</span> Nana</div>
+  <div class="date">2027.11.07 <span data-i="dow"></span></div>
+  <div class="photo"><img src="img/desierto.jpg" alt="David & Nana" style="object-position:62% 45%"></div>
+  <a class="cta" href="#rsvp" data-i="ctaBtn"></a>
+</header>
+
+<main class="wrap">
+  <section class="reveal">
+    <h2>Hello!</h2>
+    <p class="sub" data-i="msgSub"></p>
+    <div class="card msg" data-i="message"></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Countdown</h2>
+    <p class="sub" data-i="countSub"></p>
+    <div class="count" aria-live="polite">
+      <div><b id="cd-d">0</b><span data-i="days"></span></div>
+      <div><b id="cd-h">0</b><span data-i="hours"></span></div>
+      <div><b id="cd-m">0</b><span data-i="minutes"></span></div>
+      <div><b id="cd-s">0</b><span data-i="seconds"></span></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>About us</h2>
+    <p class="sub" data-i="aboutSub"></p>
+    <div class="couple">
+      <div class="card person">
+        <h3>David Saiz Aguilera</h3>
+        <p data-i="davidBio"></p>
+      </div>
+      <div class="card person">
+        <h3 data-i="nanaName"></h3>
+        <p data-i="nanaBio"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Photos</h2>
+    <p class="sub" data-i="gallerySub"></p>
+    <div class="gallery">
+      <img src="img/bali.jpg" alt="" loading="lazy">
+      <img src="img/muelle.jpg" alt="" loading="lazy" style="object-position:60% 70%">
+      <img src="img/noche.jpg" alt="" loading="lazy" style="object-position:50% 70%">
+      <img src="img/desierto.jpg" alt="" loading="lazy" style="object-position:65% 50%">
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>The Day</h2>
+    <p class="sub" data-i="daySub"></p>
+    <div class="card">
+      <ul class="timeline">
+        <li><time>11:00</time><span data-i="t1"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Venue</h2>
+    <p class="sub" data-i="venueSub"></p>
+    <div class="card venue">
+      <h3 data-i="venueName"></h3>
+      <p data-i="venueAddr"></p>
+      <iframe class="map" loading="lazy" title="Map" src="https://maps.google.com/maps?q=Minokichi+Honten+Takeshigerou,+65+Awadaguchi+Toriicho,+Sakyo+Ward,+Kyoto&z=16&output=embed"></iframe>
+    </div>
+  </section>
+
+  <section id="rsvp" class="reveal">
+    <h2>RSVP</h2>
+    <p class="sub" data-i="rsvpSub"></p>
+    <div class="card">
+      <form id="form" novalidate>
+        <div>
+          <label data-i="fAttend"></label>
+          <div class="choice">
+            <div><input type="radio" name="attendance" id="a-yes" value="yes" required><label for="a-yes" data-i="yes"></label></div>
+            <div><input type="radio" name="attendance" id="a-no" value="no"><label for="a-no" data-i="no"></label></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label for="name" data-i="fName"></label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="email" data-i="fEmail"></label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="attend-only">
+          <label for="guests" data-i="fGuests"></label>
+          <select id="guests" name="guests">
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+          </select>
+        </div>
+        <div class="attend-only">
+          <label for="guestNames" data-i="fGuestNames"></label>
+          <input id="guestNames" name="guestNames">
+        </div>
+        <div class="attend-only">
+          <label for="allergies" data-i="fAllergy"></label>
+          <input id="allergies" name="allergies">
+        </div>
+        <div>
+          <label for="message" data-i="fMsg"></label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <input type="hidden" name="lang" id="langField">
+        <button class="send" type="submit" data-i="send"></button>
+        <p class="note" data-i="deadline"></p>
+      </form>
+      <div class="result" id="result" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="names">David &amp; Nana</div>
+  <p data-i="footer"></p>
+</footer>
+
+<script>
+/* ======== CONFIGURACIÓN ======== */
+const CONFIG = {
+  weddingDate: "2027-11-07T11:00:00+09:00",   // hora de Japón
+  // URL de la aplicación web de Google Apps Script (ver README.md). Vacío = modo prueba.
+  rsvpEndpoint: "",
+  rsvpDeadline: "2027-06-15T23:59:59+09:00"   // después de esta fecha el formulario se cierra
+};
+
+const T = {
+  es:{
+    kicker:"¡Nos casamos!", dow:"(dom)", photoPh:"Vuestra foto aquí", ctaBtn:"Confirmar asistencia",
+    msgSub:"Un mensaje para vosotros",
+    message:"Queridos familiares y amigos:\n\nDespués de tantas aventuras juntos, hemos decidido dar el gran paso.\nNos haría muchísima ilusión celebrarlo con vosotros.\n\nHabrá buena comida, buena bebida y muchas risas.\n¡Os esperamos!\n\nDavid & Nana",
+    countSub:"Cuenta atrás para el gran día", days:"días", hours:"horas", minutes:"min", seconds:"seg",
+    aboutSub:"Los novios", nanaName:"Nana Tajima",
+    davidBio:"Origen: España · Aficiones: (por completar)", nanaBio:"Origen: Japón · Aficiones: (por completar)",
+    daySub:"Domingo, 7 de noviembre de 2027", t1:"Comienzo de la celebración",
+    venueSub:"Dónde", venueName:"Minokichi Honten Takeshigerou", venueAddr:"65 Awadaguchi Toriicho, Sakyo-ku, Kioto 606-8436",
+    rsvpSub:"Por favor, dinos si puedes venir",
+    fAttend:"¿Podrás venir el 7 de noviembre de 2027?", yes:"¡Sí, allí estaré! 🎉", no:"No podré ir 😢",
+    fName:"Nombre y apellidos", fEmail:"Email (para enviarte novedades)", fGuests:"Acompañantes (sin contarte a ti)",
+    fGuestNames:"Nombre de los acompañantes", fAllergy:"Alergias o restricciones alimentarias",
+    fMsg:"Mensaje para los novios (opcional)", send:"Enviar respuesta",
+    deadline:"Responde, por favor, antes del 15 de junio de 2027",
+    sending:"Enviando…", ok:"¡Gracias! Hemos recibido tu respuesta 💛", okNo:"¡Gracias por avisarnos! Te echaremos de menos 💛",
+    err:"Algo ha fallado. Inténtalo de nuevo o escríbenos directamente.", req:"Rellena tu nombre, tu email y si podrás venir.",
+    test:"(Modo prueba: la respuesta no se ha guardado todavía)",
+    closed:"El plazo para confirmar ha terminado. Si necesitas algo, escríbenos directamente.",
+    gallerySub:"Algunas de nuestras aventuras",
+    footer:"Gracias por formar parte de nuestra historia"
+  },
+  ja:{
+    kicker:"We're getting married!", dow:"(日)", photoPh:"写真をここに", ctaBtn:"出欠を回答する",
+    msgSub:"ご挨拶",
+    message:"親愛なる皆さまへ\n\nこのたび 私たちは結婚することになりました\n日頃お世話になっている皆さまと\n楽しいひとときを過ごせたら嬉しいです\n\n美味しい料理とお酒をご用意して\nお待ちしています！\n\nDavid & Nana",
+    countSub:"当日までのカウントダウン", days:"日", hours:"時間", minutes:"分", seconds:"秒",
+    aboutSub:"新郎新婦紹介", nanaName:"田島 名菜",
+    davidBio:"出身：スペイン · 趣味：（未記入）", nanaBio:"出身：日本 · 趣味：（未記入）",
+    daySub:"2027年11月7日（日）", t1:"開始",
+    venueSub:"会場", venueName:"美濃吉本店 竹茂楼", venueAddr:"〒606-8436 京都府京都市左京区粟田口鳥居町65",
+    rsvpSub:"ご出欠をお知らせください",
+    fAttend:"2027年11月7日にご出席いただけますか？", yes:"喜んで出席します 🎉", no:"残念ながら欠席します",
+    fName:"お名前（フルネーム）", fEmail:"メールアドレス（ご連絡用）", fGuests:"同伴者の人数（ご本人を除く）",
+    fGuestNames:"同伴者のお名前", fAllergy:"アレルギー・食事制限",
+    fMsg:"新郎新婦へのメッセージ（任意）", send:"送信する",
+    deadline:"2027年6月15日までにご回答ください",
+    sending:"送信中…", ok:"ありがとうございます！回答を受け付けました 💛", okNo:"ご連絡ありがとうございます 💛",
+    err:"送信に失敗しました。もう一度お試しください。", req:"お名前・メールアドレス・ご出欠を入力してください。",
+    test:"（テストモード：回答はまだ保存されていません）",
+    closed:"回答の受付は終了しました。ご用の際は直接ご連絡ください。",
+    gallerySub:"ふたりの思い出",
+    footer:"私たちの物語の一部でいてくれてありがとう"
+  }
+};
+
+let lang = "es";
+try { lang = localStorage.getItem("lang") || (navigator.language||"").startsWith("ja") && "ja" || "es"; } catch(e){}
+
+function apply(l){
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = T[l][el.dataset.i]; if (v != null) el.textContent = v; });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.set === l));
+  document.getElementById("langField").value = l;
+  try { localStorage.setItem("lang", l); } catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => apply(b.dataset.set));
+apply(lang);
+
+/* Cuenta atrás */
+const target = new Date(CONFIG.weddingDate).getTime();
+function tick(){
+  let s = Math.max(0, Math.floor((target - Date.now())/1000));
+  document.getElementById("cd-d").textContent = Math.floor(s/86400); s%=86400;
+  document.getElementById("cd-h").textContent = Math.floor(s/3600); s%=3600;
+  document.getElementById("cd-m").textContent = Math.floor(s/60);
+  document.getElementById("cd-s").textContent = s%60;
+}
+tick(); setInterval(tick, 1000);
+
+/* Animación al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* Formulario */
+const form = document.getElementById("form"), result = document.getElementById("result");
+if (Date.now() > new Date(CONFIG.rsvpDeadline).getTime()){
+  form.style.display = "none"; alertMsg(T[lang].closed, false);
+}
+form.addEventListener("change", () => {
+  const no = form.attendance.value === "no";
+  document.querySelectorAll(".attend-only").forEach(el => el.classList.toggle("hide", no));
+});
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  if (!data.name || !data.name.trim() || !data.attendance || !/^\S+@\S+\.\S+$/.test(data.email||"")){ alertMsg(T[lang].req, true); return; }
+  if (data.attendance === "no"){ data.guests = "0"; data.guestNames = ""; data.allergies = ""; }
+  const btn = form.querySelector(".send"); btn.disabled = true; btn.textContent = T[lang].sending;
+  try {
+    if (CONFIG.rsvpEndpoint){
+      await fetch(CONFIG.rsvpEndpoint, { method:"POST", mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data) });
+    } else {
+      console.log("RSVP (modo prueba)", data);
+    }
+    form.style.display = "none";
+    result.className = "result"; result.style.display = "block";
+    result.textContent = (data.attendance === "yes" ? T[lang].ok : T[lang].okNo) + (CONFIG.rsvpEndpoint ? "" : " " + T[lang].test);
+  } catch(err){
+    alertMsg(T[lang].err, true);
+  } finally { btn.disabled = false; btn.textContent = T[lang].send; }
+});
+function alertMsg(t, bad){ result.className = "result" + (bad ? " err" : ""); result.style.display = "block"; result.textContent = t; }
+</script>
+</body>
+</html>
