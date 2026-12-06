@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel privado · David &amp; Nana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@400&display=swap">
+<style>
+:root{--red:#A63A32;--sand:#E9DFC8;--sand-l:#F0E8D8;--ivory:#F7F3EA;--wood:#6B4F3A;--moss:#4A5A46;--gold:#B8975A;--ink:#2E2520}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 15px/1.6 Inter,"Noto Sans JP",system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;margin:0}
+button,input{font:inherit}
+.btn{border:1px solid var(--red);background:var(--red);color:var(--ivory);padding:10px 18px;cursor:pointer;letter-spacing:.08em;font-size:13px}
+.btn.line{background:transparent;color:var(--red)}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:2px solid #C96A3D;outline-offset:2px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login form{background:#fff;border:1px solid rgba(184,151,90,.4);padding:44px 38px;width:100%;max-width:380px;text-align:center}
+.login h1{font-size:34px;margin-bottom:6px}
+.login p{color:var(--wood);margin:0 0 26px}
+.login input{width:100%;padding:12px;border:1px solid rgba(107,79,58,.4);margin-bottom:14px;background:var(--ivory)}
+.login .btn{width:100%}
+.err{color:var(--red);min-height:1.5em;margin-top:12px;font-size:14px}
+/* app */
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:22px clamp(16px,4vw,40px);border-bottom:1px solid rgba(184,151,90,.35);background:#fff}
+header h1{font-size:28px}
+header .actions{display:flex;gap:10px;flex-wrap:wrap}
+main{padding:28px clamp(16px,4vw,40px) 60px;max-width:1400px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:30px}
+.stat{background:#fff;border:1px solid rgba(184,151,90,.35);padding:18px 20px}
+.stat b{display:block;font:300 42px/1 "Cormorant Garamond",serif;color:var(--ink);font-variant-numeric:lining-nums}
+.stat span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--wood)}
+.stat.main{background:var(--red);border-color:var(--red)}.stat.main b,.stat.main span{color:var(--ivory)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid rgba(184,151,90,.4);margin-bottom:16px}
+.tabs button{border:0;background:none;padding:10px 16px;cursor:pointer;color:var(--wood);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--red);border-color:var(--red)}
+.tools{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.tools input{padding:9px 12px;border:1px solid rgba(107,79,58,.35);min-width:240px;background:#fff}
+.note{color:var(--wood);font-size:13px}
+.wrap{overflow:auto;background:#fff;border:1px solid rgba(184,151,90,.35)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eee5d3;vertical-align:top}
+th{position:sticky;top:0;background:var(--sand-l);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--wood);white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.dup td{color:#9b8a78;text-decoration:line-through}
+.empty{padding:30px;text-align:center;color:var(--wood)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px}
+.pill.y{background:#e4eadf;color:var(--moss)}.pill.n{background:#f3dedb;color:var(--red)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form id="loginForm">
+    <h1>David &amp; Nana</h1>
+    <p>Panel privado de invitados</p>
+    <label for="pw" class="sr" style="position:absolute;left:-9999px">Contraseña</label>
+    <input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="btn" type="submit" id="loginBtn">Entrar</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <header>
+    <h1>Invitados · 28.11.2027</h1>
+    <div class="actions">
+      <button class="btn" id="xlsx">Exportar a Excel</button>
+      <button class="btn line" id="reload">Actualizar</button>
+      <a class="btn line" id="sheetLink" target="_blank" rel="noopener" style="text-decoration:none">Abrir Google Sheet</a>
+      <button class="btn line" id="logout">Salir</button>
+    </div>
+  </header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar por nombre, email, país…" aria-label="Buscar">
+      <span class="note" id="note"></span>
+    </div>
+    <div class="wrap"><table id="table"></table></div>
+  </main>
+</div>
+
+<script>
+// Misma URL que en index.html
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzYGKcOdMlNL6z-5ZhWp5nkpjxNKu_PxapwUjMD_8drSAlpdeJTGIEcKBbzArVe2LZY/exec";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let DATA = null, tab = "yes";
+
+async function load(pw) {
+  if (/[?&]demo/.test(location.search)) return demo();
+  const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "admin", password: pw }) });
+  return r.json();
+}
+
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pw = $("#pw").value; $("#loginBtn").disabled = true; $("#loginErr").textContent = "";
+  try {
+    const d = await load(pw);
+    if (!d.ok) throw new Error(d.error === "nopass" ? "Primero cambia la contraseña en Apps Script (ADMIN_PASSWORD) y vuelve a implementar." : "Contraseña incorrecta.");
+    sessionStorage.setItem("pw", pw); start(d);
+  } catch (err) {
+    $("#loginErr").textContent = err.message.includes("Failed to fetch") || err instanceof SyntaxError
+      ? "No se pudo conectar. ¿Has actualizado el código de Apps Script y creado una nueva versión?" : err.message;
+  } finally { $("#loginBtn").disabled = false; }
+});
+$("#logout").onclick = () => { sessionStorage.removeItem("pw"); location.reload(); };
+$("#reload").onclick = async () => { $("#reload").disabled = true; try { const d = await load(sessionStorage.getItem("pw")); if (d.ok) start(d); } finally { $("#reload").disabled = false; } };
+
+/* ---------- procesado ---------- */
+function prep(d) {
+  const rows = d.responses.map(r => {
+    const yes = /^s/i.test(String(r["Asistencia"]));
+    let n = Number(r["Asistentes"]);
+    if (!n && yes) n = (Number(r["Acompañantes"]) || 0) + 1;     // respuestas antiguas
+    return {
+      date: r["Fecha"] ? new Date(r["Fecha"]) : null, yes, name: r["Nombre"] || "", email: String(r["Email"] || "").toLowerCase().trim(),
+      country: r["País"] || "", n: yes ? n : 0, diet: r["Restricciones alimentarias"] || "", allergies: r["Alergias"] || "",
+      needs: r["Necesidades especiales"] || "", msg: r["Mensaje"] || "", lang: r["Idioma"] || "",
+      companions: r["Nombres acompañantes"] || ""
+    };
+  }).sort((a, b) => (a.date || 0) - (b.date || 0));
+  // si alguien responde dos veces, vale la última respuesta
+  const last = new Map();
+  rows.forEach(r => last.set(r.email || r.name, r));
+  rows.forEach(r => r.dup = last.get(r.email || r.name) !== r);
+  const latest = [...last.values()];
+  const answered = new Set(latest.map(r => r.email));
+  const pending = d.guests.filter(g => g.email && !answered.has(g.email));
+  return { rows, latest, pending, guests: d.guests, sheetUrl: d.sheetUrl };
+}
+
+function start(d) {
+  DATA = prep(d);
+  $("#login").classList.add("hide"); $("#app").classList.remove("hide");
+  if (DATA.sheetUrl) $("#sheetLink").href = DATA.sheetUrl; else $("#sheetLink").classList.add("hide");
+  const yes = DATA.latest.filter(r => r.yes), no = DATA.latest.filter(r => !r.yes);
+  const total = yes.reduce((s, r) => s + r.n, 0);
+  const diet = yes.filter(r => r.diet || r.allergies || r.needs);
+  $("#stats").innerHTML = [
+    ["main", total, "Total asistentes"], ["", yes.length, "Confirmados"], ["", total - yes.length, "Acompañantes"],
+    ["", no.length, "Cancelaciones"], ["", DATA.guests.length ? DATA.pending.length : "–", "Pendientes"], ["", diet.length, "Con restricciones"]
+  ].map(([c, b, s]) => `<div class="stat ${c}"><b>${b}</b><span>${s}</span></div>`).join("");
+  const tabs = [["yes", `Confirmados (${yes.length})`], ["no", `Cancelaciones (${no.length})`], ["pending", `Pendientes (${DATA.pending.length})`],
+    ["diet", `Restricciones (${diet.length})`], ["all", `Todas las respuestas (${DATA.rows.length})`]];
+  $("#tabs").innerHTML = tabs.map(([k, l]) => `<button role="tab" data-k="${k}" aria-selected="${k === tab}">${l}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.k; start(d); });
+  render();
+}
+
+const fmt = d => d ? d.toLocaleString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+const COLS = {
+  yes: [["Nombre", "name"], ["Email", "email"], ["País", "country"], ["Asistentes", "n", 1], ["Restricciones", "diet"], ["Alergias", "allergies"], ["Necesidades", "needs"], ["Mensaje", "msg"], ["Fecha", "date"]],
+  no: [["Nombre", "name"], ["Email", "email"], ["País", "country"], ["Mensaje", "msg"], ["Fecha", "date"]],
+  pending: [["Nombre", "name"], ["Email", "email"], ["Idioma", "lang"]],
+  diet: [["Nombre", "name"], ["Asistentes", "n", 1], ["Restricciones", "diet"], ["Alergias", "allergies"], ["Necesidades", "needs"]],
+  all: [["Fecha", "date"], ["Asistencia", "yes"], ["Nombre", "name"], ["Email", "email"], ["País", "country"], ["Asistentes", "n", 1], ["Restricciones", "diet"], ["Alergias", "allergies"], ["Necesidades", "needs"], ["Mensaje", "msg"], ["Idioma", "lang"]]
+};
+function rowsFor(k) {
+  const L = DATA.latest;
+  return k === "yes" ? L.filter(r => r.yes) : k === "no" ? L.filter(r => !r.yes) : k === "pending" ? DATA.pending
+    : k === "diet" ? L.filter(r => r.yes && (r.diet || r.allergies || r.needs)) : [...DATA.rows].reverse();
+}
+function cell(r, key) { const v = r[key]; return key === "date" ? fmt(v) : key === "yes" ? (v ? "Sí" : "No") : v ?? ""; }
+function render() {
+  const q = $("#q").value.trim().toLowerCase(), cols = COLS[tab];
+  let rows = rowsFor(tab);
+  if (q) rows = rows.filter(r => [r.name, r.email, r.country, r.diet, r.allergies, r.needs, r.msg].join(" ").toLowerCase().includes(q));
+  $("#note").textContent = tab === "all" ? "Tachadas: respuestas antiguas sustituidas por otra posterior del mismo email."
+    : tab === "pending" && !DATA.guests.length ? "Rellena la pestaña «Invitados» de la hoja para ver quién falta por responder." : "";
+  $("#table").innerHTML = `<thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>` +
+    (rows.length ? rows.map(r => `<tr class="${tab === "all" && r.dup ? "dup" : ""}">${cols.map(([, k, num]) =>
+      `<td class="${num ? "num" : ""}">${k === "yes" ? `<span class="pill ${r.yes ? "y" : "n"}">${r.yes ? "Sí" : "No"}</span>` : esc(cell(r, k))}</td>`).join("")}</tr>`).join("")
+      : `<tr><td class="empty" colspan="${cols.length}">Nada por aquí todavía</td></tr>`) + "</tbody>";
+}
+$("#q").addEventListener("input", render);
+
+/* ---------- exportar a Excel (.xlsx) sin librerías ---------- */
+$("#xlsx").onclick = () => {
+  const sheets = [["Confirmados", "yes"], ["Cancelaciones", "no"], ["Pendientes", "pending"], ["Restricciones", "diet"], ["Todas", "all"]]
+    .map(([name, k]) => ({ name, rows: [COLS[k].map(c => c[0]), ...rowsFor(k).map(r => COLS[k].map(([, key, num]) => num ? Number(r[key]) || 0 : String(cell(r, key))))] }));
+  const blob = xlsx(sheets);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "invitados-boda-" + new Date().toISOString().slice(0, 10) + ".xlsx"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+function xlsx(sheets) {
+  const x = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
+  const col = i => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; };
+  const files = {
+    "[Content_Types].xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`,
+    "_rels/.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    "xl/workbook.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
+    "xl/_rels/workbook.xml.rels": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    "xl/styles.xml": `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`
+  };
+  sheets.forEach((s, i) => {
+    const widths = s.rows[0].map((_, c) => Math.min(60, Math.max(10, ...s.rows.map(r => String(r[c] ?? "").length + 2))));
+    files[`xl/worksheets/sheet${i + 1}.xml`] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, c) => `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${s.rows.map((r, ri) =>
+      `<row r="${ri + 1}">${r.map((v, ci) => typeof v === "number" ? `<c r="${col(ci)}${ri + 1}"><v>${v}</v></c>` : `<c r="${col(ci)}${ri + 1}" t="inlineStr"${ri === 0 ? ' s="1"' : ""}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  });
+  return zip(files);
+}
+function zip(files) {
+  const enc = new TextEncoder(), crcT = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const parts = [], central = []; let off = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const nb = enc.encode(name), data = enc.encode(text), c = crc(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, c, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, nb.length, true); h.setUint16(28, 0, true);
+    parts.push(h, nb, data);
+    const cd = new DataView(new ArrayBuffer(46));
+    cd.setUint32(0, 0x02014b50, true); cd.setUint16(4, 20, true); cd.setUint16(6, 20, true); cd.setUint16(8, 0x0800, true); cd.setUint16(10, 0, true);
+    cd.setUint16(12, 0, true); cd.setUint16(14, 0x21, true); cd.setUint32(16, c, true); cd.setUint32(20, data.length, true); cd.setUint32(24, data.length, true);
+    cd.setUint16(28, nb.length, true); cd.setUint32(42, off, true);
+    central.push(cd, nb);
+    off += 30 + nb.length + data.length;
+  }
+  const cdSize = central.reduce((s, p) => s + p.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, Object.keys(files).length, true); end.setUint16(10, Object.keys(files).length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+/* ---------- datos de ejemplo: admin.html?demo ---------- */
+function demo() {
+  const now = Date.now();
+  return { ok: true, sheetUrl: "", guests: [
+    { name: "Laura García", email: "laura@example.com", lang: "es" }, { name: "Kenji Sato", email: "kenji@example.com", lang: "ja" },
+    { name: "Marta Puig", email: "marta@example.com", lang: "es" }, { name: "Yuki Tanaka", email: "yuki@example.com", lang: "ja" }],
+    responses: [
+      { "Fecha": new Date(now - 864e5 * 3).toISOString(), "Asistencia": "Sí / 出席", "Nombre": "Laura García", "Email": "laura@example.com", "País": "España", "Asistentes": 2, "Restricciones alimentarias": "Vegetariana", "Alergias": "", "Necesidades especiales": "", "Mensaje": "¡Qué ilusión!", "Idioma": "es" },
+      { "Fecha": new Date(now - 864e5 * 2).toISOString(), "Asistencia": "Sí / 出席", "Nombre": "Kenji Sato", "Email": "kenji@example.com", "País": "Japón", "Asistentes": 1, "Restricciones alimentarias": "", "Alergias": "甲殻類", "Necesidades especiales": "", "Mensaje": "おめでとう！", "Idioma": "ja" },
+      { "Fecha": new Date(now - 864e5).toISOString(), "Asistencia": "No / 欠席", "Nombre": "Pere Soler", "Email": "pere@example.com", "País": "España", "Asistentes": 0, "Mensaje": "Os echaremos de menos", "Idioma": "es" }
+    ] };
+}
+
+if (/[?&]demo/.test(location.search)) demo() && start(demo());
+else if (sessionStorage.getItem("pw")) load(sessionStorage.getItem("pw")).then(d => d.ok && start(d)).catch(() => {});
+</script>
+</body>
+</html>
