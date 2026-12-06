@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3E2C22">
+<title>Admin · David y Nana</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<script>
+document.documentElement.lang = (function () {
+  try { return localStorage.getItem("lang") === "ja" ? "ja" : "es"; }
+  catch (e) { return "es"; }
+})();
+if (document.documentElement.lang === "ja") document.documentElement.classList.add("i18n-pending");
+</script>
+</head>
+<body class="page-admin" data-page-title="adminMetaTitle">
+<a class="skip" href="#contenido" data-i="skip">Saltar al contenido</a>
+<header class="site-header is-solid">
+  <a class="brand" href="index.html">David <em>&amp;</em> Nana</a>
+  <div class="header-tools">
+    <div class="lang" role="group" data-aria="langGroup" aria-label="Idioma">
+      <button type="button" data-set="es" aria-pressed="true">ES</button>
+      <button type="button" data-set="ja" aria-pressed="false">日本語</button>
+    </div>
+    <a class="btn btn-line" href="index.html" data-i="backSite">Volver a la web</a>
+  </div>
+</header>
+<main id="contenido" class="admin-shell">
+  <h1 data-i="adminHeading">Confirmaciones</h1>
+  <p id="admin-status" class="status" role="status" hidden></p>
+
+  <div id="view-login">
+    <div class="login-card">
+      <h2 data-i="loginTitle">Entrar</h2>
+      <p id="setup-note" class="note" data-i="notConfigured">El panel todavía no está conectado. Cuando completes js/config.js con la URL y la clave anónima de Supabase, aquí podrás entrar con tu correo y tu contraseña. Los pasos están en SETUP.md, en la raíz del repositorio. La web no guarda ninguna contraseña en el código.</p>
+      <form id="login-form" hidden>
+        <div>
+          <label for="admin-email" data-i="fEmail">Correo electrónico</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div>
+          <label for="admin-password" data-i="fPassword">Contraseña</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn" type="submit" data-i="loginBtn">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="view-app" hidden>
+    <div class="toolbar">
+      <p id="who"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-line" id="refresh" data-i="refresh">Actualizar</button>
+        <button type="button" class="btn btn-line" id="logout" data-i="logout">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <article class="stat"><b id="n-yes">0</b><span data-i="statYes">Confirmaciones</span><small data-i="statYesHelp">Respuestas de quienes sí vendrán</small></article>
+      <article class="stat"><b id="n-pending">0</b><span data-i="statPending">Pendientes</span><small data-i="statPendingHelp">Invitados que aún no responden</small></article>
+      <article class="stat"><b id="n-no">0</b><span data-i="statNo">Cancelaciones</span><small data-i="statNoHelp">Respuestas de quienes no podrán venir</small></article>
+      <article class="stat"><b id="n-total">0</b><span data-i="statTotal">Total de asistentes</span><small data-i="statTotalHelp">Personas, acompañantes incluidos</small></article>
+      <article class="stat"><b id="n-plus">0</b><span data-i="statPlus">Acompañantes</span><small data-i="statPlusHelp">Personas de más, además de quien confirma</small></article>
+    </div>
+
+    <section class="panel" aria-labelledby="remind-title">
+      <h2 id="remind-title" data-i="remindTitle">Recordatorios</h2>
+      <ol>
+        <li data-i="remindLine1">Primer recordatorio: 15 de junio de 2027</li>
+        <li data-i="remindLine2">Segundo recordatorio: 13 de julio de 2027</li>
+      </ol>
+      <p data-i="remindBody">La web no envía estos correos. Copia o exporta los pendientes y envíalos tú.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="copy-pending" data-i="copyPending">Copiar pendientes</button>
+        <button type="button" class="btn btn-line" id="export-pending" data-i="exportPending">Exportar pendientes</button>
+      </div>
+      <textarea id="copy-fallback" hidden readonly></textarea>
+    </section>
+
+    <section class="panel" aria-labelledby="diet-title">
+      <h2 id="diet-title" data-i="dietTitle">Restricciones, alergias y necesidades</h2>
+      <div id="diet-list" class="diet-list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="rsvp-table-title">
+      <div class="toolbar">
+        <h2 id="rsvp-table-title" data-i="rsvpTableTitle">Todas las respuestas</h2>
+        <button type="button" class="btn" id="export-all" data-i="exportAll">Exportar todo a Excel</button>
+      </div>
+      <p class="scroll-hint" data-i="tableScroll">Puedes deslizar la tabla hacia los lados.</p>
+      <div class="table-wrap">
+        <table id="rsvp-table">
+          <thead>
+            <tr>
+              <th data-i="colDate">Fecha</th>
+              <th data-i="colName">Nombre</th>
+              <th data-i="colEmail">Correo</th>
+              <th data-i="colCountry">País</th>
+              <th data-i="colAttend">Asistencia</th>
+              <th data-i="colCount">Asistentes</th>
+              <th data-i="colPlus">Acompañantes</th>
+              <th data-i="colDiet">Restricciones</th>
+              <th data-i="colAllergy">Alergias</th>
+              <th data-i="colNeeds">Necesidades</th>
+              <th data-i="colMessage">Mensaje</th>
+              <th data-i="delete">Eliminar</th>
+            </tr>
+          </thead>
+          <tbody id="rsvp-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="guest-title">
+      <h2 id="guest-title" data-i="guestTitle">Lista de invitados</h2>
+      <p data-i="guestHelp">Añade a las personas invitadas. Quien no tenga una respuesta asociada a su correo, o a su nombre si no hay correo, aparecerá como pendiente. El correo es la forma más segura de emparejar.</p>
+      <form id="guest-form" class="guest-form">
+        <div class="row2">
+          <div>
+            <label for="guest-name" data-i="guestName">Nombre y apellidos</label>
+            <input id="guest-name" name="nombre" required maxlength="160">
+          </div>
+          <div>
+            <label for="guest-email" data-i="guestEmail">Correo (recomendado)</label>
+            <input id="guest-email" name="email" type="email" maxlength="200">
+          </div>
+        </div>
+        <div>
+          <label for="guest-notes" data-i="guestNotes">Notas (opcional)</label>
+          <input id="guest-notes" name="notas" maxlength="300">
+        </div>
+        <button class="btn" type="submit" data-i="guestAdd">Añadir invitado</button>
+      </form>
+      <div class="table-wrap">
+        <table id="guest-table">
+          <thead>
+            <tr>
+              <th data-i="colName">Nombre</th>
+              <th data-i="colEmail">Correo</th>
+              <th data-i="colNotes">Notas</th>
+              <th data-i="colStatus">Estado</th>
+              <th data-i="delete">Eliminar</th>
+            </tr>
+          </thead>
+          <tbody id="guest-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

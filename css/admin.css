@@ -1,0 +1,81 @@
+.page-admin { background: var(--ivory); }
+.admin-shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 110px 0 72px; }
+.admin-shell h1 { font-size: clamp(40px, 6vw, 64px); margin: 0 0 12px; }
+.login-card, .panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 28px);
+}
+.login-card { max-width: 460px; }
+.login-card form, .guest-form { display: grid; gap: 14px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+.stat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+.stat b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--deep);
+}
+html[lang="ja"] .stat b { font-family: var(--serif); }
+.stat span { display: block; margin-top: 6px; font-weight: 600; }
+.stat small { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 0.82rem; }
+.panel { margin: 16px 0; }
+.panel h2 { font-size: clamp(28px, 4vw, 40px); }
+.remind ol { margin: 8px 0 12px; padding-left: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.actions .btn { width: auto; }
+#copy-fallback { width: 100%; min-height: 120px; margin-top: 10px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; }
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+th {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.scroll-hint { color: var(--ink-soft); font-size: 0.85rem; }
+.diet-list { display: grid; gap: 10px; }
+.diet-list article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+}
+.diet-list h3 { margin: 0 0 6px; font-family: var(--sans); font-size: 1rem; }
+html[lang="ja"] .diet-list h3 { font-family: "Noto Sans JP", sans-serif; }
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--momiji-deep);
+  cursor: pointer;
+  text-decoration: underline;
+  min-height: 44px;
+}
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+@media (max-width: 980px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr; }
+}
