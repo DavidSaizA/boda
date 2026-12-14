@@ -236,6 +236,10 @@ html[lang=ja] .dnote{font-family:"Noto Serif JP",serif;font-style:normal;font-si
 .masonry button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .masonry img{width:100%;height:auto;transition:transform 1.2s var(--ease),filter 1.2s}
 .masonry button:hover img{transform:scale(1.04)}
+.masonry button[hidden]{display:none}
+.gal-more{text-align:center;margin-top:14px}
+.gal-more button{all:unset;cursor:pointer;font:500 12px/1 var(--sans,inherit);letter-spacing:.22em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:15px 30px;transition:background .4s,color .4s}
+.gal-more button:hover,.gal-more button:focus-visible{background:var(--red);color:var(--ivory)}
 dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;overflow:hidden}
 dialog.lb::backdrop{background:rgba(30,22,18,.92)}
 .lb figure{margin:0;height:100%;display:grid;place-items:center;padding:60px 70px}
@@ -610,6 +614,7 @@ footer p{margin:6px 0;font-size:14px;letter-spacing:.15em}
   <div class="inner">
     <div class="head"><div class="eyebrow rv" data-i="galEyebrow">Galería</div><h2 class="rv d1" data-i="galTitle">Momentos juntos</h2></div>
     <div class="masonry" id="gallery"></div>
+    <div class="gal-more"><button type="button" id="galMore" data-i="galMore">Ver más fotos</button></div>
   </div>
   <dialog class="lb" id="lb">
     <figure><img id="lbImg" alt=""></figure>
@@ -693,11 +698,26 @@ const CONFIG = {
   // Fotos de los lugares (opcional). Sube la foto a img/ y escribe aquí su nombre, p. ej. "img/santuario.jpg".
   venuePhotos: { ceremony: "", banquet: "" },
   // Galería: añade más fotos subiéndolas a la carpeta img/ y escribiendo su nombre aquí.
+  // Se ven las primeras "galleryFirst"; el resto aparece al pulsar "Ver más fotos".
+  galleryFirst: 9,
   gallery: [
     { src: "img/desierto.jpg", webp: "img/desierto.webp", w: 1200, h: 900 },
+    { src: "img/canal.jpg",    webp: "img/canal.webp",    w: 900,  h: 1200 },
     { src: "img/muelle.jpg",   webp: "img/muelle.webp",   w: 900,  h: 1200 },
+    { src: "img/muralla.jpg",  webp: "img/muralla.webp",  w: 900,  h: 1200 },
+    { src: "img/barca.jpg",    webp: "img/barca.webp",    w: 900,  h: 1200 },
     { src: "img/bali.jpg",     webp: "img/bali.webp",     w: 675,  h: 1200 },
-    { src: "img/noche.jpg",    webp: "img/noche.webp",    w: 900,  h: 1200 }
+    { src: "img/templo.jpg",   webp: "img/templo.webp",   w: 900,  h: 1200 },
+    { src: "img/esqui.jpg",    webp: "img/esqui.webp",    w: 900,  h: 1200 },
+    { src: "img/osaka.jpg",    webp: "img/osaka.webp",    w: 900,  h: 1200 },
+    { src: "img/noche.jpg",    webp: "img/noche.webp",    w: 900,  h: 1200 },
+    { src: "img/calcots.jpg",  webp: "img/calcots.webp",  w: 900,  h: 1200 },
+    { src: "img/perro.jpg",    webp: "img/perro.webp",    w: 900,  h: 1200 },
+    { src: "img/pekin.jpg",    webp: "img/pekin.webp",    w: 800,  h: 1200 },
+    { src: "img/otono.jpg",    webp: "img/otono.webp",    w: 900,  h: 1200 },
+    { src: "img/vino.jpg",     webp: "img/vino.webp",     w: 675,  h: 1200 },
+    { src: "img/avion.jpg",    webp: "img/avion.webp",    w: 900,  h: 1200 },
+    { src: "img/pijamas.jpg",  webp: "img/pijamas.webp",  w: 900,  h: 1200 }
   ]
 };
 /* ========================================================================== */
@@ -787,6 +807,7 @@ const T = {
 "dressNote": "Queremos mantener una estética elegante y acorde con una ceremonia tradicional japonesa.",
 "galEyebrow": "Galería",
 "galTitle": "Momentos juntos",
+"galMore": "Ver más fotos",
 "galClose": "Cerrar",
 "galPrev": "Anterior",
 "galNext": "Siguiente",
@@ -920,6 +941,7 @@ const T = {
 "dressNote": "日本の伝統的な挙式にふさわしい、上品な装いでお越しいただけましたら幸いです。",
 "galEyebrow": "ギャラリー",
 "galTitle": "ふたりの思い出",
+"galMore": "写真をもっと見る",
 "galClose": "閉じる",
 "galPrev": "前へ",
 "galNext": "次へ",
@@ -1083,7 +1105,14 @@ CONFIG.gallery.forEach((g, i) => {
   b.setAttribute("aria-label", "Foto " + (i + 1));
   b.innerHTML = `<picture>${g.webp ? `<source srcset="${g.webp}" type="image/webp">` : ""}<img src="${g.src}" alt="" loading="lazy" decoding="async" ${g.w ? `width="${g.w}" height="${g.h}"` : ""}></picture>`;
   b.addEventListener("click", () => openLb(i));
+  if (i >= CONFIG.galleryFirst) b.hidden = true;
   gal.appendChild(b);
+});
+const galMore = $("#galMore");
+if (CONFIG.gallery.length <= CONFIG.galleryFirst) galMore.parentNode.remove();
+else galMore.addEventListener("click", () => {
+  gal.querySelectorAll("button[hidden]").forEach(b => { b.hidden = false; b.classList.add("in"); });
+  galMore.parentNode.remove();
 });
 function show(i) {
   cur = (i + CONFIG.gallery.length) % CONFIG.gallery.length;
